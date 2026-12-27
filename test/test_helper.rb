@@ -15,6 +15,16 @@ module ActiveSupport
       Rack::Attack.cache.store.clear
     end
 
+    # Sign-ups are closed by default (see config/application.rb). Call this in
+    # tests that cover the sign-up flow itself.
+    def open_signups
+      Rails.configuration.x.signups_open = true
+    end
+
+    teardown do
+      Rails.configuration.x.signups_open = false
+    end
+
     # Add more helper methods to be used by all tests here...
   end
 end

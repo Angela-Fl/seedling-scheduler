@@ -4,11 +4,17 @@ class ApplicationController < ActionController::Base
   before_action :authenticate_user!
   before_action :block_demo_mutations
 
+  helper_method :signups_open?
+
   def after_sign_in_path_for(resource)
     stored_location_for(resource) || tasks_path
   end
 
   private
+
+  def signups_open?
+    Rails.configuration.x.signups_open
+  end
 
   def block_demo_mutations
     return unless current_user&.demo?
@@ -17,7 +23,8 @@ class ApplicationController < ActionController::Base
     # Allow demo login and logout actions to proceed
     return if controller_name == "sessions" && (action_name == "demo" || action_name == "destroy")
 
-    error_message = "Demo mode: changes are disabled. Sign up to create your own garden!"
+    error_message = "Demo mode: changes are disabled."
+    error_message += " Sign up to create your own garden!" if signups_open?
 
     respond_to do |format|
       format.html do

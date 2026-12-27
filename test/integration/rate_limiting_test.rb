@@ -145,6 +145,7 @@ class RateLimitingTest < ActionDispatch::IntegrationTest
   # =============================================================================
 
   test "allows 5 registration attempts per hour from same IP" do
+    open_signups
     5.times do |i|
       post user_registration_path, params: {
         user: {
@@ -158,6 +159,7 @@ class RateLimitingTest < ActionDispatch::IntegrationTest
   end
 
   test "throttles registration after 5 attempts per hour from same IP" do
+    open_signups
     # Make 5 registrations
     5.times do |i|
       post user_registration_path, params: {

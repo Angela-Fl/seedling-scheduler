@@ -216,6 +216,26 @@ release is matching deploy timestamps against commit timestamps by hand.
 
 ---
 
+## Reopening sign-ups
+
+Sign-ups have been closed since late December 2026, after bots used the form to
+send confirmation emails to about 200 strangers. The switch is
+`config.x.signups_open` in `config/application.rb`. While it is `false`, the
+sign-up form is off and its links are hidden. Login and the demo still work.
+
+Before setting it to `true`:
+
+1. **Add a CAPTCHA** (such as Cloudflare Turnstile), checked on the server before
+   the account is saved. Cover the password reset, unlock and confirmation resend
+   forms too, since they also send email.
+2. **Fix the per-IP rate limits** in `config/initializers/rack_attack.rb`. Behind
+   Fly, `req.ip` returns the app's own address, so all visitors share one limit.
+   Use the `Fly-Client-IP` header instead. Do this together with the CAPTCHA,
+   because the shared limit also slows bots down.
+3. **Add a site-wide cap** on sign-ups, since bots can use many IP addresses.
+
+---
+
 ## Common Pitfalls & Lessons Learned
 
 ### 1. Port mismatches
@@ -229,6 +249,7 @@ release is matching deploy timestamps against commit timestamps by hand.
 - Fly APIs may resolve to IPv6 addresses
 - WSL2 often lacks IPv6 routing
 - Use Windows Fly CLI for reliable deploys
+- `fly ssh console` can fail the same way, with `network is unreachable`
 
 ### 4. Avoid unnecessary proxies
 - Simpler is more stable for single-app deployments

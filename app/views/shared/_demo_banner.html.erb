@@ -3,8 +3,13 @@
     <div class="container">
       <strong>🌱 You're exploring a demo garden.</strong>
       Changes won't be saved.
-      <%= link_to "Create your free account", exit_demo_path, class: "btn btn-success btn-sm ms-2" %>
-      to plan your own garden!
+      <%# These links end the demo session, so Turbo must not fetch them on hover %>
+      <% if signups_open? %>
+        <%= link_to "Create your free account", exit_demo_path, class: "btn btn-success btn-sm ms-2", data: { turbo_prefetch: false } %>
+        to plan your own garden!
+      <% end %>
+      Already have an account?
+      <%= link_to "Log in", new_user_session_path, class: "alert-link", data: { turbo_prefetch: false } %>
     </div>
   </div>
 <% end %>

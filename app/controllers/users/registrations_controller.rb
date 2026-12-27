@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Users::RegistrationsController < Devise::RegistrationsController
+  before_action :require_open_signups, only: [ :new, :create ]
+
   # Override the after_inactive_sign_up_path_for method to redirect to sign in
   # with a custom message after successful signup (when email confirmation is pending)
   def after_inactive_sign_up_path_for(_resource)
@@ -15,5 +17,13 @@ class Users::RegistrationsController < Devise::RegistrationsController
         # The custom message will be set in the locale file
       end
     end
+  end
+
+  private
+
+  def require_open_signups
+    return if signups_open?
+
+    redirect_to root_path, alert: "New sign-ups are paused right now. You can still try the demo.", status: :see_other
   end
 end
