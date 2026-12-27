@@ -19,4 +19,17 @@ class SessionsController < Devise::SessionsController
     sign_out(current_user) if current_user&.demo?
     redirect_to new_user_registration_path, notice: "Ready to create your own garden? Sign up below!"
   end
+
+  protected
+
+  # Devise turns signed-in visitors away from the login page. Someone in the
+  # demo still needs to reach their own account, so end the demo session first.
+  #
+  # Reads the session through warden.user, not current_user: on create,
+  # current_user would also try the submitted credentials and sign them in here.
+  def require_no_authentication
+    user = warden.user(resource_name)
+    sign_out(user) if user&.demo?
+    super
+  end
 end
