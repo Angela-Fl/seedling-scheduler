@@ -57,6 +57,8 @@ class DemoSessionTest < ActionDispatch::IntegrationTest
 
   # These GET links start or end a session, so a hover must never fetch them.
   test "links that change the session opt out of Turbo prefetch" do
+    open_signups # so the banner includes the sign-up link
+
     get root_path
     assert_select "a[href=?]", demo_path, count: 2
     assert_select "a[href=?]:not([data-turbo-prefetch=false])", demo_path, count: 0

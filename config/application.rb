@@ -26,5 +26,10 @@ module SeedlingScheduler
 
     # Enable Rack::Attack middleware for rate limiting and throttling
     config.middleware.use Rack::Attack
+
+    # Sign-ups are closed because bots were using the form to send confirmation
+    # emails to strangers. See "Reopening sign-ups" in DEPLOYMENT.md before
+    # changing this.
+    config.x.signups_open = false
   end
 end

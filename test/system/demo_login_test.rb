@@ -31,7 +31,7 @@ class DemoLoginTest < ApplicationSystemTestCase
     first("a", text: "Try Demo").click
     assert_text "You're exploring a demo garden"
 
-    click_on "log in"
+    within(".alert-info", text: "demo garden") { click_on "Log in" }
     fill_in "Email", with: users(:one).email
     fill_in "Password", with: "password123456"
     click_button "Log in"

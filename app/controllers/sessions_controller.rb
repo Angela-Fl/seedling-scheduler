@@ -7,7 +7,8 @@ class SessionsController < Devise::SessionsController
 
     if demo_user
       sign_in(demo_user, event: :authentication)
-      flash[:notice] = "Welcome to the demo! Explore freely - changes won't save. Sign up to create your own garden."
+      flash[:notice] = "Welcome to the demo! Explore freely - changes won't save."
+      flash[:notice] += " Sign up to create your own garden." if signups_open?
       redirect_to tasks_path
     else
       flash[:alert] = "Demo account not found. Please contact support."
@@ -17,6 +18,8 @@ class SessionsController < Devise::SessionsController
 
   def exit_demo
     sign_out(current_user) if current_user&.demo?
+    return redirect_to(root_path) unless signups_open?
+
     redirect_to new_user_registration_path, notice: "Ready to create your own garden? Sign up below!"
   end
 

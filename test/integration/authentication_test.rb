@@ -50,6 +50,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
   # =============================================================================
 
   test "user can sign up with valid parameters" do
+    open_signups
     assert_difference("User.count", 1) do
       post user_registration_path, params: {
         user: {
@@ -65,6 +66,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
   end
 
   test "sign up fails with password too short" do
+    open_signups
     assert_no_difference("User.count") do
       post user_registration_path, params: {
         user: {
@@ -79,6 +81,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
   end
 
   test "sign up fails with duplicate email" do
+    open_signups
     assert_no_difference("User.count") do
       post user_registration_path, params: {
         user: {
@@ -93,6 +96,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
   end
 
   test "sign up fails with mismatched passwords" do
+    open_signups
     assert_no_difference("User.count") do
       post user_registration_path, params: {
         user: {

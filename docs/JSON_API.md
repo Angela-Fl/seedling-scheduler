@@ -752,6 +752,10 @@ Devise endpoints and are listed here because they apply to any client, not just 
 | Account unlock (`POST /users/unlock`) | 3 | 5 minutes | Email, downcased |
 | Confirmation resend (`POST /users/confirmation`) | 3 | 5 minutes | Email, downcased |
 
+IP-keyed throttles are currently shared by all visitors, because Fly's proxy hides the
+client address from `req.ip`. See *Reopening sign-ups* in `DEPLOYMENT.md`. Sign-ups are
+also closed at the moment, so `POST /users` redirects to the homepage.
+
 Email-keyed throttles downcase the address first, so case variations cannot be used
 to bypass the limit.
 
